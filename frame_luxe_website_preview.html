@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Frame Luxe | Premium Photo Frames</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#d8ad52;--gold2:#f0d28a;--cream:#f3ead8;--muted:#bdb6a8;--line:#594725;--green:#48c781}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#211b10 0,#090909 48%);color:#f8f4eb;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border:1px solid var(--line);border-radius:18px;background:#111;position:sticky;top:8px;z-index:5;box-shadow:0 8px 30px #0009}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:21px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:500;margin-top:4px}
+.header-actions{display:flex;gap:8px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#fff;background:#24211b;transition:transform .18s,background .18s,border-color .18s;min-height:44px}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#f1d18a,#b8862e);color:#17120a;border:0;font-weight:800}
+.btn.ghost{background:transparent}
+.btn.full{width:100%}
+.hero{padding:48px 20px;text-align:center;margin:20px 0;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#201a10,#0d0d0d 65%);overflow:hidden}
+.eyebrow{color:var(--gold2);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.08;margin:12px 0;color:var(--gold2)}
+.sub{color:var(--muted);line-height:1.6}
+.section-title{color:var(--gold2);font-size:22px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1a1813,#101010);padding:16px;min-width:0}
+.product-art{height:150px;border-radius:12px;background:linear-gradient(145deg,#302819,#111);display:grid;place-items:center;margin-bottom:12px;overflow:hidden}
+.frame{width:105px;height:125px;border:8px solid #171717;outline:2px solid #c59a46;box-shadow:0 10px 25px #000;display:grid;place-items:center;background:linear-gradient(135deg,#473b24,#141414);color:#f2d38a;text-align:center;font-size:12px;padding:8px}
+.frame.cream{border-color:#e6d7b9;background:#b9a887;color:#211a10}
+.frame.white{border-color:#f5f2e9;background:#ddd;color:#28231b}
+.price{color:var(--gold2);font-weight:900;font-size:21px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#151515;color:#eee}
+.chip[aria-pressed="true"]{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:800}
+main{min-height:60vh}
+.step{display:none;animation:slideIn .32s ease both}
+.step.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d8ad5200}50%{box-shadow:0 0 0 8px #d8ad5220}}
+.panel{background:linear-gradient(145deg,#1a1813,#101010);border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0}
+label{display:block;color:var(--gold2);font-size:13px;margin:13px 0 7px}
+input,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #65532f;background:#0d0d0d;color:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8ad5220}
+textarea{min-height:90px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:#ddd;border-bottom:1px solid #30291c}
+.summary-line.total{font-size:20px;font-weight:900;color:var(--gold2);border:0}
+.payment-option{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#111;margin:10px 0;cursor:pointer}
+.payment-option.selected{border:2px solid var(--gold);background:#211b10}
+.payment-option input{width:auto;accent-color:#d8ad52}
+.backrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.back{background:transparent;border:1px solid #74603a;color:var(--gold2);border-radius:999px;padding:9px 14px}
+.back:hover{background:#2a2112}
+.notice{border:1px solid #78602e;background:#211b10;border-radius:12px;padding:12px;color:#e8d7b2;font-size:13px;line-height:1.5}
+.success{border:1px solid #3c9e69;background:linear-gradient(145deg,#102b1c,#0d1711);border-radius:20px;padding:25px;text-align:center;animation:pop .35s ease both}
+.check{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#174d30;color:#70e6a0;font-size:34px;animation:pulse 1.5s infinite}
+footer{text-align:center;color:#9c927f;font-size:12px;padding:28px 10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#282114;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;display:none;z-index:20;max-width:90%;box-shadow:0 8px 25px #000}
+.toast.show{display:block;animation:pop .2s ease}
+@media(max-width:650px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.hero{padding:36px 15px}header{padding:12px}.brand{font-size:17px}.header-actions .btn{padding:9px 11px}.product-art{height:135px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">FRAME LUXE<small>PREMIUM PHOTO FRAMES</small></div>
+  <div class="header-actions"><button class="btn ghost" id="homeBtn" type="button">Home</button><button class="btn" id="cartBtn" type="button">Bag <span id="bagCount">0</span></button></div>
+</header>
+
+<main>
+<section class="step active" id="home">
+  <div class="hero">
+    <div class="eyebrow">THE PREMIUM COLLECTION</div>
+    <h1>Frame Your<br>Memories Forever</h1>
+    <p class="sub">Beautiful frames. Premium finish. Made to stand out.</p>
+    <button class="btn primary" type="button" onclick="go('shop')">SHOP COLLECTION</button>
+  </div>
+  <h2 class="section-title">Shop by Category</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="product-art"><div class="frame">GOD<br>PHOTO</div></div>
+      <div class="row"><strong>God Photo Frames</strong><span class="price">₹249</span></div>
+      <p class="small">Devotional and spiritual designs.</p>
+      <button class="btn primary full" type="button" onclick="chooseProduct('God Photo Frame',249)">Choose This</button>
+    </article>
+    <article class="card">
+      <div class="product-art"><div class="frame">CARS<br>GAMING<br>TRENDING</div></div>
+      <div class="row"><strong>Cars, Gaming & Trending</strong><span class="price">₹219</span></div>
+      <p class="small">Fresh designs for every style.</p>
+      <button class="btn primary full" type="button" onclick="chooseProduct('Cars, Gaming & Trending',219)">Choose This</button>
+    </article>
+  </div>
+  <div class="panel">
+    <h2 class="section-title" style="margin-top:0">Premium Features</h2>
+    <div class="grid"><div>✦ Black, Cream & White Frames</div><div>✦ 360° Product View (live version)</div><div>✦ Secure Checkout</div><div>✦ WhatsApp Order Support</div></div>
+  </div>
+</section>
+
+<section class="step" id="shop">
+  <div class="backrow"><button class="back" type="button" onclick="go('home')">← Back to Home</button><span class="small">Step 1 of 3</span></div>
+  <h2 class="section-title">Choose Your Frame</h2>
+  <div class="grid">
+    <article class="card"><div class="product-art"><div class="frame">GOD<br>PHOTO</div></div><strong>God Photo Frame</strong><p class="price">₹249</p><button class="btn primary full" onclick="chooseProduct('God Photo Frame',249)">Select Product</button></article>
+    <article class="card"><div class="product-art"><div class="frame">CARS<br>GAMING</div></div><strong>Cars, Gaming & Trending</strong><p class="price">₹219</p><button class="btn primary full" onclick="chooseProduct('Cars, Gaming & Trending',219)">Select Product</button></article>
+  </div>
+</section>
+
+<section class="step" id="customize">
+  <div class="backrow"><button class="back" type="button" onclick="go('shop')">← Back to Products</button><span class="small">Customize</span></div>
+  <h2 class="section-title">Customize Your Frame</h2>
+  <div class="panel">
+    <div class="row"><strong id="chosenName">God Photo Frame</strong><span class="price" id="chosenPrice">₹249</span></div>
+    <p class="small">Choose your preferred frame colour.</p>
+    <div class="chips" role="group" aria-label="Frame colour">
+      <button class="chip" type="button" aria-pressed="true" onclick="setColour('Black',this)">Black</button>
+      <button class="chip" type="button" aria-pressed="false" onclick="setColour('Cream',this)">Cream</button>
+      <button class="chip" type="button" aria-pressed="false" onclick="setColour('White',this)">White</button>
+    </div>
+    <label for="qty">Quantity</label><input id="qty" type="number" min="1" max="20" value="1">
+    <div class="notice" style="margin-top:16px">360° realistic product rotation can be connected when the real product images / 3D model are supplied.</div>
+    <button class="btn primary full" style="margin-top:18px" type="button" onclick="addToBag()">ADD TO BAG</button>
+  </div>
+</section>
+
+<section class="step" id="bag">
+  <div class="backrow"><button class="back" type="button" onclick="go('customize')">← Back to Customization</button><span class="small">Shopping Bag</span></div>
+  <h2 class="section-title">Your Shopping Bag</h2>
+  <div class="panel" id="bagContent"></div>
+  <button class="btn primary full" type="button" onclick="go('address')">PROCEED TO CHECKOUT</button>
+</section>
+
+<section class="step" id="address">
+  <div class="backrow"><button class="back" type="button" onclick="go('bag')">← Back to Shopping Bag</button><span class="small">Delivery Details</span></div>
+  <h2 class="section-title">Your Delivery Address</h2>
+  <div class="panel">
+    <div class="formgrid">
+      <div><label for="customerName">Full Name *</label><input id="customerName" autocomplete="name" placeholder="Enter full name" required></div>
+      <div><label for="customerPhone">Mobile Number *</label><input id="customerPhone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></div>
+    </div>
+    <label for="customerAddress">Full Address *</label><textarea id="customerAddress" autocomplete="street-address" placeholder="House / Flat, Street, Area, City, State"></textarea>
+    <div class="formgrid">
+      <div><label for="pincode">PIN Code *</label><input id="pincode" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code"></div>
+      <div><label for="landmark">Landmark (optional)</label><input id="landmark" placeholder="Nearby landmark"></div>
+    </div>
+    <button class="btn primary full" style="margin-top:18px" type="button" onclick="validateAddress()">CONTINUE TO CONFIRMATION</button>
+  </div>
+</section>
+
+<section class="step" id="payment">
+  <div class="backrow"><button class="back" type="button" onclick="go('address')">← Back to Address</button><span class="small">Final Step</span></div>
+  <h2 class="section-title">Confirm Your Order</h2>
+  <div class="panel">
+    <div id="orderSummary"></div>
+    <h3 style="color:var(--gold2);margin-top:24px">Select Payment Method</h3>
+    <label class="payment-option selected" id="onlineOption"><input type="radio" name="payment" value="online" checked onchange="selectPayment('online')"><span><strong>Online Payment</strong><br><span class="small">Pay using UPI – Paytm, PhonePe or Google Pay</span></span></label>
+    <label class="payment-option" id="codOption"><input type="radio" name="payment" value="cod" onchange="selectPayment('cod')"><span><strong>Cash on Delivery</strong><br><span class="small">Pay when your order is delivered</span></span></label>
+    <div class="notice">Delivery charge shown below is a demo flat rate of ₹49. GST is not added in this demo; the correct tax rate must be confirmed for the product before launch.</div>
+    <button class="btn primary full" style="margin-top:18px" type="button" onclick="confirmOrder()">CONFIRM ORDER</button>
+  </div>
+</section>
+
+<section class="step" id="result">
+  <div class="backrow"><button class="back" type="button" onclick="go('payment')">← Back to Payment</button><span class="small">Order Status</span></div>
+  <div class="success" id="resultContent"></div>
+</section>
+</main>
+<footer>FRAME LUXE · Premium Photo Frames<br>WhatsApp Support: +91 93134 71255</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const UPI_ID = "9313471255@naviaxis";
+const WHATSAPP_NUMBER = "919313471255";
+const DELIVERY_CHARGE = 49; // Demo flat delivery charge; edit after confirming actual shipping cost.
+let product = {name:"God Photo Frame",price:249,colour:"Black",qty:1};
+let paymentMethod = "online";
+let order = null;
+function go(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  target.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="bag")renderBag();
+  if(id==="payment")renderSummary();
+}
+function toast(message){
+  const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function chooseProduct(name,price){product={name,price,colour:"Black",qty:1};go("customize");document.getElementById("chosenName").textContent=name;document.getElementById("chosenPrice").textContent="₹"+price;document.getElementById("qty").value=1;document.querySelectorAll(".chip").forEach((b,i)=>b.setAttribute("aria-pressed",i===0?"true":"false"));}
+function setColour(colour,button){product.colour=colour;document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b===button?"true":"false"));}
+function addToBag(){const q=Number(document.getElementById("qty").value);if(!Number.isInteger(q)||q<1||q>20){toast("Please choose a quantity from 1 to 20.");return;}product.qty=q;document.getElementById("bagCount").textContent=q;go("bag");}
+function renderBag(){const sub=product.price*product.qty;document.getElementById("bagContent").innerHTML=`<div class="summary-line"><span>${escapeHtml(product.name)} × ${product.qty}</span><strong>₹${sub}</strong></div><div class="summary-line"><span>Frame Colour</span><strong>${escapeHtml(product.colour)}</strong></div><div class="summary-line"><span>Delivery</span><strong>₹${DELIVERY_CHARGE}</strong></div><div class="summary-line total"><span>Subtotal + Delivery</span><span>₹${sub+DELIVERY_CHARGE}</span></div><p class="small">You can go back to change your product, colour or quantity.</p>`;}
+function validateAddress(){
+ const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),pin=document.getElementById("pincode").value.trim();
+ if(name.length<2){toast("Please enter your full name.");return;}
+ if(!/^[6-9]\\d{9}$/.test(phone)){toast("Enter a valid 10-digit Indian mobile number.");return;}
+ if(address.length<8){toast("Please enter your complete delivery address.");return;}
+ if(!/^\\d{6}$/.test(pin)){toast("Enter a valid 6-digit PIN code.");return;}
+ go("payment");
+}
+function selectPayment(method){paymentMethod=method;document.getElementById("onlineOption").classList.toggle("selected",method==="online");document.getElementById("codOption").classList.toggle("selected",method==="cod");}
+function calc(){const subtotal=product.price*product.qty;return {subtotal,delivery:DELIVERY_CHARGE,total:subtotal+DELIVERY_CHARGE};}
+function renderSummary(){const c=calc();document.getElementById("orderSummary").innerHTML=`<div class="summary-line"><span>Product</span><strong>${escapeHtml(product.name)}</strong></div><div class="summary-line"><span>Frame Colour</span><strong>${escapeHtml(product.colour)}</strong></div><div class="summary-line"><span>Quantity</span><strong>${product.qty}</strong></div><div class="summary-line"><span>Product Total</span><strong>₹${c.subtotal}</strong></div><div class="summary-line"><span>Delivery Charge</span><strong>₹${c.delivery}</strong></div><div class="summary-line"><span>GST</span><strong>Not added in this demo</strong></div><div class="summary-line total"><span>Total Payable</span><span>₹${c.total}</span></div>`;}
+function getCustomer(){return {name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),pin:document.getElementById("pincode").value.trim(),landmark:document.getElementById("landmark").value.trim()};}
+function buildMessage(){const c=calc(),u=getCustomer();return `FRAME LUXE - NEW ORDER\\nCustomer: ${u.name}\\nMobile: ${u.phone}\\nAddress: ${u.address}, PIN: ${u.pin}\\nLandmark: ${u.landmark||"N/A"}\\nProduct: ${product.name}\\nColour: ${product.colour}\\nQuantity: ${product.qty}\\nProduct total: ₹${c.subtotal}\\nDelivery: ₹${c.delivery}\\nTotal: ₹${c.total}\\nPayment method: ${paymentMethod==="cod"?"Cash on Delivery":"Online UPI - payment pending verification"}`;}
+function confirmOrder(){
+ const c=calc();order={...getCustomer(),product:{...product},...c,payment:paymentMethod,createdAt:new Date().toISOString()};
+ if(paymentMethod==="cod"){showResult("cod");return;}
+ const params=new URLSearchParams({pa:UPI_ID,pn:"Frame Luxe",am:c.total.toFixed(2),cu:"INR",tn:"Frame Luxe order"});
+ const upi="upi://pay?"+params.toString();
+ document.getElementById("resultContent").innerHTML=`<div class="check">✓</div><h2 style="color:#8ce5ad">Continue to Payment</h2><p>Your UPI app will open with the order amount of <strong>₹${c.total.toFixed(2)}</strong>.</p><p class="small">Complete payment in your UPI app. This website cannot verify payment automatically. Your order will remain payment-pending until you or the store verifies it.</p><button class="btn primary full" type="button" onclick="openUPI('com.google.android.apps.nbu.paisa.user')">Pay with Google Pay</button><button class="btn full" style="margin-top:8px" type="button" onclick="openUPI('com.phonepe.app')">Pay with PhonePe</button><button class="btn full" style="margin-top:8px" type="button" onclick="openUPI('net.one97.paytm')">Pay with Paytm</button><button class="btn ghost full" style="margin-top:8px" type="button" onclick="showResult('pending')">I have attempted payment</button><p class="small">UPI ID: ${UPI_ID}</p>`;
+ window.__upi=upi;go("result");
+}
+function openUPI(packageName){const url=window.__upi||"upi://pay?pa="+encodeURIComponent(UPI_ID)+"&pn=Frame%20Luxe&cu=INR";const intent="intent://pay?"+url.split("?")[1]+"#Intent;scheme=upi;package="+packageName+";end";window.location.href=intent;setTimeout(()=>{window.location.href=url;},900);}
+function showResult(type){
+ const c=calc();let title,desc,status;
+ if(type==="cod"){title="ORDER SUCCESSFUL!";desc="Your Cash on Delivery order has been placed.";status="Order placed · Cash on Delivery";}
+ else if(type==="pending"){title="PAYMENT PENDING";desc="Your payment attempt is not verified yet. Please share the order details on WhatsApp so the store can confirm it.";status="Awaiting payment verification";}
+ document.getElementById("resultContent").innerHTML=`<div class="check">${type==="cod"?"✓":"…"}</div><h2 style="color:${type==="cod"?"#8ce5ad":"#f0d28a"}">${title}</h2><p>${desc}</p><div class="summary-line"><span>Order total</span><strong>₹${c.total}</strong></div><div class="summary-line"><span>Status</span><strong>${status}</strong></div><button class="btn primary full" style="margin-top:18px" type="button" onclick="sendWhatsApp()">SEND ORDER DETAILS ON WHATSAPP</button><p class="small">WhatsApp will open with a pre-filled message. Tap Send in WhatsApp to share it with the store.</p>`;
+}
+function sendWhatsApp(){window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(buildMessage()),"_blank","noopener");}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+document.getElementById("homeBtn").addEventListener("click",()=>go("home"));
+document.getElementById("cartBtn").addEventListener("click",()=>go("bag"));
+</script>
+</body>
+</html>
